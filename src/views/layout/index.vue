@@ -16,11 +16,107 @@
       <n-menu
         :collapsed-width="64"
         :collapsed-icon-size="22"
-        :options="menuOptions"
         :value="activeMenu"
         :collapsed="collapsed"
         @update:value="handleMenuClick"
-      />
+      >
+        <n-menu-item key="dashboard">
+          <template #icon>
+            <n-icon>
+              <home-outline />
+            </n-icon>
+          </template>
+          首页仪表盘
+        </n-menu-item>
+        <n-menu-item key="leads">
+          <template #icon>
+            <n-icon>
+              <people-outline />
+            </n-icon>
+          </template>
+          线索管理
+        </n-menu-item>
+        <n-menu-item key="customers">
+          <template #icon>
+            <n-icon>
+              <person-outline />
+            </n-icon>
+          </template>
+          客户管理
+        </n-menu-item>
+        <n-menu-item key="contacts">
+          <template #icon>
+            <n-icon>
+              <call-outline />
+            </n-icon>
+          </template>
+          联系人管理
+        </n-menu-item>
+        <n-menu-item key="opportunities">
+          <template #icon>
+            <n-icon>
+              <briefcase-outline />
+            </n-icon>
+          </template>
+          商机管理
+        </n-menu-item>
+        <n-menu-item key="follow-ups">
+          <template #icon>
+            <n-icon>
+              <chatbubbles-outline />
+            </n-icon>
+          </template>
+          跟进记录
+        </n-menu-item>
+        <n-menu-item key="contracts">
+          <template #icon>
+            <n-icon>
+              <document-text-outline />
+            </n-icon>
+          </template>
+          合同订单
+        </n-menu-item>
+        <n-menu-item key="payments">
+          <template #icon>
+            <n-icon>
+              <cash-outline />
+            </n-icon>
+          </template>
+          回款管理
+        </n-menu-item>
+        <n-menu-item key="approvals">
+          <template #icon>
+            <n-icon>
+              <checkmark-circle-outline />
+            </n-icon>
+          </template>
+          审批中心
+        </n-menu-item>
+        <n-menu-item key="reports">
+          <template #icon>
+            <n-icon>
+              <bar-chart-outline />
+            </n-icon>
+          </template>
+          报表分析
+        </n-menu-item>
+        <n-menu-item key="notifications">
+          <template #icon>
+            <n-icon>
+              <notifications-outline />
+            </n-icon>
+          </template>
+          消息通知
+        </n-menu-item>
+        <n-menu-item key="profile">
+          <template #icon>
+            <n-icon>
+              <person-circle-outline />
+            </n-icon>
+          </template>
+          个人中心
+        </n-menu-item>
+      </n-menu>
     </n-layout-sider>
     <n-layout>
       <n-layout-header style="height: 64px; padding: 0 20px; border-bottom: 1px solid #e8e8e8; display: flex; align-items: center; justify-content: space-between;">
@@ -68,7 +164,7 @@
                       <template #prefix>
                         <n-avatar :size="32" :color="getNotificationColor(item.type)">
                           <n-icon>
-                            <component :is="getNotificationIcon(item.type)" />
+                            <component :is="getNotificationIconName(item.type)" />
                           </n-icon>
                         </n-avatar>
                       </template>
@@ -111,29 +207,9 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, h } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
-import { NMenuOption, useDialog, useMessage } from 'naive-ui'
-import {
-  DashboardOutline,
-  PeopleOutline,
-  PersonOutline,
-  PhoneOutline,
-  BusinessOutline,
-  ChatbubblesOutline,
-  DocumentTextOutline,
-  CashOutline,
-  CheckmarkCircleOutline,
-  BarChartOutline,
-  NotificationsOutline,
-  PersonCircleOutline,
-  MenuOutline,
-  CubeOutline,
-  ChevronDownOutline,
-  AlertCircleOutline,
-  MailOutline,
-  CalendarOutline
-} from '@vicons/ionicons5'
+import { useDialog, useMessage } from 'naive-ui'
 import { useUserStore } from '@/stores/user'
 import { useNotificationStore } from '@/stores/notification'
 import { mockNotifications } from '@/mock'
@@ -147,69 +223,6 @@ const userStore = useUserStore()
 const notificationStore = useNotificationStore()
 
 const collapsed = ref(false)
-
-const menuOptions: NMenuOption[] = [
-  {
-    label: '首页仪表盘',
-    key: 'dashboard',
-    icon: () => h(DashboardOutline)
-  },
-  {
-    label: '线索管理',
-    key: 'leads',
-    icon: () => h(PeopleOutline)
-  },
-  {
-    label: '客户管理',
-    key: 'customers',
-    icon: () => h(PersonOutline)
-  },
-  {
-    label: '联系人管理',
-    key: 'contacts',
-    icon: () => h(PhoneOutline)
-  },
-  {
-    label: '商机管理',
-    key: 'opportunities',
-    icon: () => h(BusinessOutline)
-  },
-  {
-    label: '跟进记录',
-    key: 'follow-ups',
-    icon: () => h(ChatbubblesOutline)
-  },
-  {
-    label: '合同订单',
-    key: 'contracts',
-    icon: () => h(DocumentTextOutline)
-  },
-  {
-    label: '回款管理',
-    key: 'payments',
-    icon: () => h(CashOutline)
-  },
-  {
-    label: '审批中心',
-    key: 'approvals',
-    icon: () => h(CheckmarkCircleOutline)
-  },
-  {
-    label: '报表分析',
-    key: 'reports',
-    icon: () => h(BarChartOutline)
-  },
-  {
-    label: '消息通知',
-    key: 'notifications',
-    icon: () => h(NotificationsOutline)
-  },
-  {
-    label: '个人中心',
-    key: 'profile',
-    icon: () => h(PersonCircleOutline)
-  }
-]
 
 const userDropdownOptions = [
   { label: '个人中心', key: 'profile' },
@@ -231,14 +244,14 @@ const getNotificationColor = (type: string) => {
   return colors[type] || '#18a058'
 }
 
-const getNotificationIcon = (type: string) => {
-  const icons: Record<string, any> = {
-    system: AlertCircleOutline,
-    message: MailOutline,
-    approval: CheckmarkCircleOutline,
-    task: CalendarOutline
+const getNotificationIconName = (type: string) => {
+  const icons: Record<string, string> = {
+    system: 'alert-circle-outline',
+    message: 'mail-outline',
+    approval: 'checkmark-circle-outline',
+    task: 'calendar-outline'
   }
-  return icons[type] || AlertCircleOutline
+  return icons[type] || 'alert-circle-outline'
 }
 
 const handleMenuClick = (key: string) => {
